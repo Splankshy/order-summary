@@ -57,6 +57,18 @@
     </section>
   </article>
 
+  <!-- Cancel Modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__box">
+      <h2 class="modal__title" id="modalTitle">Cancel order?</h2>
+      <p class="modal__text">Are you sure you want to cancel your order? You'll lose your selected plan.</p>
+      <div class="modal__actions">
+        <button class="modal__btn modal__btn--confirm" onclick="confirmCancel()">Yes, cancel</button>
+        <button class="modal__btn modal__btn--dismiss" onclick="dismissCancel()">Go back</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -92,7 +104,6 @@
           btn.style.background = '';
           bar.style.width = '0%';
         }, 3000);
-
       }, 1500);
     }
 
@@ -101,8 +112,16 @@
     }
 
     function handleCancel() {
-      const confirmed = confirm('Are you sure you want to cancel your order?');
-      if (confirmed) showToast('Order cancelled.');
+      document.getElementById('modal').classList.add('show');
+    }
+
+    function confirmCancel() {
+      document.getElementById('modal').classList.remove('show');
+      showToast('Order cancelled.');
+    }
+
+    function dismissCancel() {
+      document.getElementById('modal').classList.remove('show');
     }
   </script>
 
